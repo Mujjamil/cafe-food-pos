@@ -139,6 +139,14 @@ function Step({ qty, set }) {
     </div>
   );
 }
+function Brand() {
+  return (
+    <div className="wordmark">
+      <img src="/tave.svg" width="34" height="34" alt="" />
+      Tave
+    </div>
+  );
+}
 function App() {
   const [session, login] = state(null),
     [err, error] = state("");
@@ -160,7 +168,8 @@ function App() {
           error(e1?.message);
         }}
       >
-        <h2>Tave · Staff sign in</h2>
+        <Brand />
+        <h2>Staff sign in</h2>
         <input name="email" type="email" placeholder="Email" required />
         <input
           name="password"
@@ -319,7 +328,10 @@ function POS({ user }) {
               : history(data.map((o) => o.ticket)),
         );
     function esc(e) {
-      if (e.key === "Escape" && !busy) open("");
+      if (e.key === "Escape" && !busy) {
+        open("");
+        toggle(false);
+      }
     }
     document.addEventListener("keydown", esc);
     return () => {
@@ -622,9 +634,16 @@ function POS({ user }) {
         (mobile ? "ticket" : "")
       }
     >
+      {side && !modal && (
+        <button
+          className="navShade"
+          aria-label="Dismiss navigation"
+          onClick={() => toggle(false)}
+        />
+      )}
       <aside inert={busy || !!modal}>
         <section className="brand">
-          <span className="logo">✳</span>Tave
+          <Brand />
           <button
             aria-label="Toggle navigation"
             className="ml-auto"
@@ -678,6 +697,7 @@ function POS({ user }) {
           >
             <Menu />
           </button>
+          <Brand />
           <h2>{floor ? "Overview" : "Orders"}</h2>
           <span className="ml-auto flex items-center gap-2 text-gray-500 text-sm">
             <Clock />
@@ -830,6 +850,7 @@ function POS({ user }) {
                   <div className="flex gap-2">
                     <input
                       value={name}
+                      aria-label="Customer name"
                       placeholder="Guest"
                       onChange={(e) => setName(e.target.value)}
                     />
@@ -905,7 +926,7 @@ function POS({ user }) {
                     <small>Select a menu item to start an order.</small>
                   )}
                 </div>
-                <footer>
+                <div className="paymentFields">
                   <h4>Payment detail</h4>
                   <label>
                     <CreditCard />
@@ -956,6 +977,8 @@ function POS({ user }) {
                       </span>
                     </div>
                   )}
+                </div>
+                <footer>
                   <div className="between py-3">
                     <h3>{held ? "Balance due" : "Total"}</h3>
                     <h3 className="total">{money(balance)}</h3>

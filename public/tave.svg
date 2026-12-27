@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Tave</title>
+  <defs>
+    <linearGradient id="sky" x2=".45" y2="1">
+      <stop stop-color="#49bfff"/>
+      <stop offset="1" stop-color="#1089de"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="17" fill="url(#sky)"/>
+  <path fill="white" d="M28 20C21 20 17 16 17 11c6 0 11 3 11 9Zm4 0c0-7 5-11 14-12-1 7-6 12-14 12Z"/>
+  <path stroke="white" stroke-width="5" fill="none" d="M44 26h3a8 8 0 0 1 0 16h-7"/>
+  <path fill="white" fill-rule="evenodd" d="M14 23h30q2 0 2 2v9a17 17 0 0 1-34 0v-9q0-2 2-2Zm7 6a2 2 0 0 0 0 4h5.5v10a2.5 2.5 0 0 0 5 0V33H37a2 2 0 0 0 0-4Z"/>
+</svg>
